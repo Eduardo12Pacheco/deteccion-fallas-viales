@@ -151,7 +151,7 @@ def load_training_model(
         )
     except Exception as exc:
         raise ModelError(f"Cannot load base checkpoint {checkpoint}: {exc}") from exc
-    return cast(torch.nn.Module, model.to(device))
+    return cast(torch.nn.Module, model).to(device)
 
 
 def build_parameter_groups(

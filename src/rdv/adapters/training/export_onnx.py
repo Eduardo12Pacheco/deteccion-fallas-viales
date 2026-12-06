@@ -214,7 +214,7 @@ def load_export_model(checkpoint: Path, *, offline: bool = False) -> torch.nn.Mo
         )
     except Exception as exc:
         raise ModelError(f"Cannot load checkpoint {checkpoint}: {exc}") from exc
-    return cast(torch.nn.Module, model.to("cpu"))
+    return cast(torch.nn.Module, model).to("cpu")
 
 
 class OnnxModelExporter:

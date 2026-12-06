@@ -12,8 +12,7 @@ from pathlib import Path
 from typing import Any
 
 import torch
-from transformers import RTDetrV2Config, RTDetrV2ForObjectDetection
-from transformers.models.rt_detr.configuration_rt_detr import RTDetrResNetConfig
+from transformers import RTDetrResNetConfig, RTDetrV2Config, RTDetrV2ForObjectDetection
 
 from rdv.hashing import sha256_file
 
@@ -32,7 +31,7 @@ def tiny_model_config(*, num_queries: int = 20, num_labels: int = 4) -> RTDetrV2
         encoder_ffn_dim=64,
         decoder_ffn_dim=64,
         decoder_in_channels=[32, 32, 32],
-        decoder_layers=1,
+        decoder_layers=2,  # transformers 5 cannot tie per-layer heads with one layer
         encoder_layers=1,
         decoder_attention_heads=2,
         encoder_attention_heads=2,
